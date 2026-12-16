@@ -1,0 +1,193 @@
+{
+  "fixture": "cua-fixture",
+  "full_image_bytes": 38917,
+  "full_image_dims": [
+    800,
+    709
+  ],
+  "observe_no_change": {
+    "n": 30,
+    "mean": 51.9,
+    "p50": 51,
+    "p95": 56,
+    "min": 48,
+    "max": 58,
+    "client_rpc": {
+      "n": 30,
+      "mean": 52.9,
+      "p50": 52.2,
+      "p95": 57.4,
+      "min": 49.3,
+      "max": 59.3
+    },
+    "any_change_reported": 0,
+    "images_returned": 0
+  },
+  "actions": {
+    "cycles": 12,
+    "action_calls": 60,
+    "verifications_passed": 60,
+    "act_ms": {
+      "n": 48,
+      "mean": 0.32,
+      "p50": 0.2,
+      "p95": 1.3,
+      "min": 0.1,
+      "max": 1.9
+    },
+    "total_ms_incl_settle_and_delta_observation": {
+      "n": 48,
+      "mean": 190.67,
+      "p50": 144,
+      "p95": 352,
+      "min": 127,
+      "max": 359
+    },
+    "incremental_image_bytes": {
+      "n": 48,
+      "mean": 6795.4,
+      "p50": 5835,
+      "p95": 11933,
+      "min": 2029,
+      "max": 11933
+    },
+    "incremental_image_pixels": {
+      "n": 48,
+      "mean": 33264,
+      "p50": 21328,
+      "p95": 62608,
+      "min": 5776,
+      "max": 62608
+    },
+    "image_bytes_reduction_vs_full_pct": 82.5,
+    "per_action": {
+      "set_value": {
+        "n": 12,
+        "verified": 12,
+        "actMs": {
+          "n": 12,
+          "mean": 0.33,
+          "p50": 0.3,
+          "p95": 0.4,
+          "min": 0.3,
+          "max": 0.4
+        },
+        "totalMs": {
+          "n": 12,
+          "mean": 131.67,
+          "p50": 131,
+          "p95": 140,
+          "min": 128,
+          "max": 140
+        },
+        "via": {
+          "ValuePattern": 12
+        }
+      },
+      "toggle": {
+        "n": 12,
+        "verified": 12,
+        "actMs": {
+          "n": 12,
+          "mean": 0.11,
+          "p50": 0.1,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "totalMs": {
+          "n": 12,
+          "mean": 137.42,
+          "p50": 135,
+          "p95": 158,
+          "min": 127,
+          "max": 158
+        },
+        "via": {
+          "TogglePattern": 12
+        }
+      },
+      "select": {
+        "n": 12,
+        "verified": 12,
+        "actMs": {
+          "n": 12,
+          "mean": 0.19,
+          "p50": 0.2,
+          "p95": 0.5,
+          "min": 0.1,
+          "max": 0.5
+        },
+        "totalMs": {
+          "n": 12,
+          "mean": 146.83,
+          "p50": 146,
+          "p95": 158,
+          "min": 140,
+          "max": 158
+        },
+        "via": {
+          "SelectionItemPattern": 12
+        }
+      },
+      "invoke": {
+        "n": 12,
+        "verified": 12,
+        "actMs": {
+          "n": 12,
+          "mean": 0.63,
+          "p50": 0.3,
+          "p95": 1.9,
+          "min": 0.2,
+          "max": 1.9
+        },
+        "totalMs": {
+          "n": 12,
+          "mean": 346.75,
+          "p50": 344,
+          "p95": 359,
+          "min": 338,
+          "max": 359
+        },
+        "via": {
+          "InvokePattern": 12
+        }
+      }
+    }
+  },
+  "semantic_vs_coordinate_click": {
+    "semantic_invoke_actMs": {
+      "n": 3,
+      "mean": 0.27,
+      "p50": 0.3,
+      "p95": 0.3,
+      "min": 0.2,
+      "max": 0.3
+    },
+    "mouse_coordinate_click_actMs": {
+      "n": 3,
+      "mean": 62.37,
+      "p50": 62.4,
+      "p95": 62.6,
+      "min": 62.1,
+      "max": 62.6
+    },
+    "wait_for_async_text_450ms_worker": {
+      "waitedMs": {
+        "n": 6,
+        "mean": 374.17,
+        "p50": 325,
+        "p95": 434,
+        "min": 322,
+        "max": 434
+      },
+      "all_satisfied": true
+    }
+  },
+  "reliability": {
+    "action_calls_total": 60,
+    "actions_ok": 60,
+    "verifications_passed": 60,
+    "verifications_total": 60
+  }
+}

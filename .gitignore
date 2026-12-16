@@ -1,0 +1,22 @@
+# Build output
+/bin/
+/helper/bin/
+/helper/obj/
+/helper/linux/cua-wl/cua-wl
+/test/CuaFixtureApp/bin/
+/test/CuaFixtureApp/obj/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+
+# Local/runtime files
+.env
+.env.*
+*.log
+*.tmp
+*.bak
+*.tgz

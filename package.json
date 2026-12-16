@@ -1,0 +1,75 @@
+{
+  "name": "@mikifrfr/opencode-computer-use-linux",
+  "version": "1.0.0",
+  "description": "Native low-latency desktop computer-use tools for OpenCode on Linux (AT-SPI, X11/XWayland, Wayland/COSMIC, /dev/uinput, optional Tesseract OCR): accessibility trees, screenshots, OCR, real input, app-scoped policy, and emergency stop.",
+  "license": "Apache-2.0",
+  "author": "Mikifrfr",
+  "homepage": "https://github.com/Mikifrfr/opencode-computer-use-linux#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mikifrfr/opencode-computer-use-linux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mikifrfr/opencode-computer-use-linux/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "computer-use",
+    "desktop-automation",
+    "ui-automation",
+    "linux",
+    "at-spi",
+    "wayland",
+    "cosmic",
+    "x11",
+    "uinput",
+    "ocr",
+    "tesseract"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "opencode-computer-use": "./scripts/install.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "helper/linux",
+    "skill",
+    "scripts/install.mjs",
+    "scripts/install.sh",
+    "scripts/build-helper-linux.sh",
+    "policy.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "os": [
+    "linux"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:helper": "powershell -NoProfile -ExecutionPolicy Bypass -File helper/build.ps1",
+    "build:helper:linux": "bash scripts/build-helper-linux.sh",
+    "test:installer": "node test/installer.test.mjs",
+    "pack:check": "bun pm pack --dry-run"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.5.0 <3"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  }
+}

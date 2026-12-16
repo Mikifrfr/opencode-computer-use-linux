@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minesweeper — OpenCode</title>
+<style>
+  :root{
+    --bg:#151828; --card:#1d2136; --card2:#181c2e; --line:rgba(183,189,248,.20);
+    --text:#f4f6ff; --sub:#b8c0e0; --muted:#7f88b3;
+    --lav:#b7bdf8; --green:#a6da95; --red:#ed8796; --yellow:#eed49f; --peach:#f5a97f;
+    --sky:#91d7e3; --purple:#c6a0f6; --pink:#f5bde6; --teal:#8bd5ca;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; overflow:hidden; color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(650px 480px at 12% 8%, rgba(183,189,248,.16), transparent 65%),
+      radial-gradient(600px 480px at 88% 90%, rgba(245,189,230,.11), transparent 65%),
+      radial-gradient(500px 360px at 82% 6%, rgba(139,213,202,.07), transparent 65%),
+      linear-gradient(160deg,#171a2c 0%, #1b1f34 48%, #20243c 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background-image:radial-gradient(rgba(220,225,255,.10) 1px, transparent 1.3px);
+    background-size:44px 44px; opacity:.55;
+  }
+  .card{
+    position:relative; width:760px; padding:30px 40px 34px;
+    background:linear-gradient(180deg, rgba(34,39,62,.94), rgba(27,31,50,.96));
+    border:1px solid rgba(183,189,248,.24); border-radius:34px;
+    box-shadow:0 36px 90px rgba(5,8,20,.62), inset 0 1px 0 rgba(255,255,255,.07);
+    transition:border-color .35s, box-shadow .35s;
+  }
+  .card.won{border-color:rgba(166,218,149,.55); box-shadow:0 36px 90px rgba(5,8,20,.62), 0 0 0 1px rgba(166,218,149,.16), inset 0 1px 0 rgba(255,255,255,.07);}
+  .top{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+  .kicker{
+    display:inline-flex; align-items:center; gap:10px; height:38px; padding:0 16px;
+    border-radius:999px; border:1px solid rgba(183,189,248,.30); background:rgba(183,189,248,.07);
+    color:var(--lav); font:700 13px/1 Consolas,"Cascadia Mono",monospace; letter-spacing:1.4px;
+  }
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px rgba(245,189,230,.8);display:block}
+  .status{
+    height:38px; padding:0 18px; border-radius:999px; display:inline-flex; align-items:center; gap:8px;
+    font:700 15px/1 "Segoe UI",sans-serif; letter-spacing:.2px;
+    color:var(--lav); background:rgba(183,189,248,.09); border:1px solid rgba(183,189,248,.24);
+  }
+  .status.playing{color:var(--yellow); background:rgba(238,212,159,.08); border-color:rgba(238,212,159,.28);}
+  .status.won{color:var(--green); background:rgba(166,218,149,.10); border-color:rgba(166,218,149,.34);}
+  .status.lost{color:var(--red); background:rgba(237,135,150,.10); border-color:rgba(237,135,150,.34);}
+  h1{margin:6px 0 4px; font-size:56px; line-height:1.05; font-weight:650; letter-spacing:-1.2px; color:#f6f8ff;}
+  h1 span{color:var(--lav);}
+  .sub{margin:0 0 22px; color:var(--sub); font-size:17px; letter-spacing:.1px;}
+  .hud{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+  .led{
+    display:flex; align-items:center; gap:12px; padding:10px 16px; min-width:148px;
+    border-radius:16px; background:rgba(10,13,24,.56); border:1px solid rgba(183,189,248,.14);
+    box-shadow:inset 0 2px 10px rgba(0,0,0,.35);
+  }
+  .led .lbl{font:700 11px/1.2 Consolas,monospace; letter-spacing:1.3px; color:var(--muted);}
+  .led .val{font:700 28px/1 Consolas,monospace; letter-spacing:2px; color:var(--red); text-shadow:0 0 16px rgba(237,135,150,.45); margin-left:auto;}
+  .led.time .val{color:var(--sky); text-shadow:0 0 16px rgba(145,215,227,.4);}
+  .face{
+    width:66px; height:66px; border-radius:20px; cursor:pointer; user-select:none;
+    border:1px solid rgba(238,212,159,.35); background:linear-gradient(180deg,rgba(238,212,159,.20),rgba(238,212,159,.07));
+    font-size:36px; line-height:1; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .12s, background .2s;
+  }
+  .face:hover{transform:translateY(-1px) scale(1.03);}
+  .face:active{transform:scale(.96);}
+  .board-wrap{
+    padding:15px; border-radius:26px; background:rgba(11,14,26,.62);
+    border:1px solid rgba(183,189,248,.13); box-shadow:inset 0 4px 18px rgba(0,0,0,.32);
+  }
+  .board{display:grid; grid-template-columns:repeat(9, 64px); grid-template-rows:repeat(9, 64px); gap:7px; justify-content:center;}
+  .cell{
+    position:relative; width:64px; height:64px; padding:0; border-radius:15px; border:0; outline:none;
+    font:750 33px/1 "Segoe UI",sans-serif; cursor:pointer; user-select:none;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .06s, filter .12s, background .18s;
+  }
+  .cell.hidden, .cell.flagged{
+    background:linear-gradient(180deg,#414b78 0%, #323a5f 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.16), inset 0 -3px 0 rgba(9,12,23,.34), 0 4px 8px rgba(6,9,20,.28);
+  }
+  .cell.hidden:hover, .cell.flagged:hover{filter:brightness(1.16); transform:translateY(-1px);}
+  .cell.hidden:active{transform:translateY(1px) scale(.97);}
+  .cell.revealed{
+    background:linear-gradient(180deg,#1e233b,#181c30); cursor:default;
+    box-shadow:inset 0 0 0 1px rgba(183,189,248,.09), inset 0 2px 8px rgba(0,0,0,.35);
+  }
+  .cell.revealed.mine{background:linear-gradient(180deg,#b5485a,#8f3041); color:#fff;}
+  .cell .n1{color:#8aadf4}.cell .n2{color:#a6da95}.cell .n3{color:#ed8796}.cell .n4{color:#c6a0f6}
+  .cell .n5{color:#f5a97f}.cell .n6{color:#8bd5ca}.cell .n7{color:#f5bde6}.cell .n8{color:#b8c0e0}
+  .flag-ico{width:30px; height:32px; display:block; filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+  .mine-ico{width:30px; height:30px; display:block;}
+  .card.won .board-wrap{border-color:rgba(166,218,149,.36); box-shadow:inset 0 4px 18px rgba(0,0,0,.32), 0 0 36px rgba(166,218,149,.08);}
+  .cell.revealed:not(.mine){animation:pop .18s ease-out;}
+  @keyframes pop{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1);opacity:1}}
+  .foot{display:flex; justify-content:space-between; margin-top:16px; color:var(--muted); font:600 13px/1 Consolas,monospace; letter-spacing:.7px;}
+  .foot b{color:var(--sub); font-weight:700;}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="top">
+    <div class="kicker"><i></i>OPENCODE × MINESWEEPER</div>
+    <div class="status" id="status" role="status" aria-live="polite">Ready</div>
+  </div>
+  <h1>Mine<span>sweeper</span></h1>
+  <p class="sub">9 × 9 grid · 10 hidden mines · first click is always safe</p>
+  <div class="hud">
+    <div class="led"><span class="lbl">MINES<br>LEFT</span><span class="val" id="mineCount">010</span></div>
+    <button class="face" id="reset" type="button" aria-label="New game" title="New game">🙂</button>
+    <div class="led time"><span class="lbl">TIME<br>SEC</span><span class="val" id="timer">000</span></div>
+  </div>
+  <div class="board-wrap">
+    <div class="board" id="board" role="grid" aria-label="Minesweeper board"></div>
+  </div>
+  <div class="foot"><span><b>LEFT CLICK</b> REVEAL</span><span><b>RIGHT CLICK</b> FLAG</span><span><b>OBJECTIVE</b> CLEAR ALL SAFE TILES</span></div>
+</main>
+<script>
+(() => {
+  const SIZE = 9, MINES = 10;
+  const params = new URLSearchParams(location.search);
+  let seed = Number(params.get('seed') || Math.floor(Math.random() * 1e9)) >>> 0;
+  let rngState = seed >>> 0;
+  const rand = () => {
+    rngState = (rngState + 0x6D2B79F5) | 0;
+    let t = Math.imul(rngState ^ (rngState >>> 15), 1 | rngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const idx = (r, c) => r * SIZE + c;
+  const inb = (r, c) => r >= 0 && r < SIZE && c >= 0 && c < SIZE;
+  const nbrs = (r, c) => {
+    const out = [];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      if (inb(r + dr, c + dc)) out.push([r + dr, c + dc]);
+    }
+    return out;
+  };
+  const FLAG_SVG = '<svg class="flag-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 5v22" stroke="#f4f6ff" stroke-width="3" stroke-linecap="round"/><path d="M11 6.5l14.5 5.6L11 18.3z" fill="#ed8796"/><path d="M6.5 27h12" stroke="#f4f6ff" stroke-width="3" stroke-linecap="round"/></svg>';
+
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('status');
+  const mineCountEl = document.getElementById('mineCount');
+  const timerEl = document.getElementById('timer');
+  const resetEl = document.getElementById('reset');
+  const cardEl = document.getElementById('card');
+
+  let phase = 'ready'; // ready | playing | won | lost
+  let mine = [], adj = [], revealed = [], flagged = [], buttons = [];
+  let startedAt = 0, timerId = null, opened = 0;
+  const cellsIdx = () => Array.from({length: SIZE * SIZE}, (_, i) => i);
+
+  function makeBoard() {
+    boardEl.innerHTML = '';
+    buttons = [];
+    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cell hidden'; b.id = `cell-${r}-${c}`;
+      b.dataset.r = r; b.dataset.c = c;
+      b.addEventListener('click', () => onLeft(r, c));
+      b.addEventListener('contextmenu', (e) => { e.preventDefault(); onRight(r, c); });
+      boardEl.appendChild(b); buttons.push(b);
+    }
+  }
+  function resetState() {
+    phase = 'ready';
+    mine = Array(SIZE * SIZE).fill(false); adj = Array(SIZE * SIZE).fill(0);
+    revealed = Array(SIZE * SIZE).fill(false); flagged = Array(SIZE * SIZE).fill(false);
+    opened = 0; stopTimer(); timerEl.textContent = '000';
+    cardEl.classList.remove('won');
+    resetEl.textContent = '🙂';
+    setStatus('Ready', 'ready');
+    updateHud(); render();
+  }
+  function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = 'status ' + cls; }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function startTimer() {
+    startedAt = Date.now(); stopTimer();
+    timerId = setInterval(() => {
+      if (phase !== 'playing') return;
+      const s = Math.min(999, Math.floor((Date.now() - startedAt) / 1000));
+      timerEl.textContent = String(s).padStart(3, '0');
+    }, 200);
+  }
+  function placeMines(safeR, safeC) {
+    const forbidden = new Set();
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (inb(safeR + dr, safeC + dc)) forbidden.add(idx(safeR + dr, safeC + dc));
+    }
+    const candidates = cellsIdx().filter(i => !forbidden.has(i));
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    candidates.slice(0, MINES).forEach(i => { mine[i] = true; });
+    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+      adj[idx(r, c)] = mine[idx(r, c)] ? 0 : nbrs(r, c).filter(([nr, nc]) => mine[idx(nr, nc)]).length;
+    }
+  }
+  function flood(r, c) {
+    const stack = [[r, c]];
+    while (stack.length) {
+      const [cr, cc] = stack.pop(); const i = idx(cr, cc);
+      if (!inb(cr, cc) || revealed[i] || flagged[i] || mine[i]) continue;
+      revealed[i] = true; opened++;
+      if (adj[i] === 0) {
+        for (const [nr, nc] of nbrs(cr, cc)) {
+          if (!revealed[idx(nr, nc)] && !flagged[idx(nr, nc)] && !mine[idx(nr, nc)]) stack.push([nr, nc]);
+        }
+      }
+    }
+  }
+  function onLeft(r, c) {
+    if (phase === 'won' || phase === 'lost') return;
+    const i = idx(r, c); if (revealed[i] || flagged[i]) return;
+    if (phase === 'ready') {
+      phase = 'playing'; placeMines(r, c); startTimer();
+      setStatus('Playing', 'playing');
+    }
+    if (mine[i]) {
+      revealed[i] = true; phase = 'lost'; stopTimer();
+      setStatus('Boom!', 'lost'); resetEl.textContent = '😵';
+      for (let k = 0; k < SIZE * SIZE; k++) if (mine[k]) revealed[k] = true;
+      updateHud(); render(); return;
+    }
+    flood(r, c);
+    if (opened === SIZE * SIZE - MINES) {
+      phase = 'won'; stopTimer(); resetEl.textContent = '😎';
+      for (let k = 0; k < SIZE * SIZE; k++) if (mine[k]) flagged[k] = true;
+      setStatus('You win!', 'won'); cardEl.classList.add('won');
+    }
+    updateHud(); render();
+  }
+  function onRight(r, c) {
+    if (phase === 'won' || phase === 'lost') return;
+    const i = idx(r, c); if (revealed[i]) return;
+    flagged[i] = !flagged[i]; updateHud(); render();
+  }
+  function label(i) {
+    const r = Math.floor(i / SIZE) + 1, c = (i % SIZE) + 1;
+    if (flagged[i]) return `Row ${r} Column ${c} flagged`;
+    if (revealed[i]) {
+      if (mine[i]) return `Row ${r} Column ${c} revealed mine`;
+      return `Row ${r} Column ${c} revealed ${adj[i] === 0 ? 'blank' : adj[i]}`;
+    }
+    return `Row ${r} Column ${c} hidden`;
+  }
+  function updateHud() {
+    const flags = flagged.filter(Boolean).length;
+    mineCountEl.textContent = String(Math.max(0, MINES - flags)).padStart(3, '0');
+  }
+  function render() {
+    for (let i = 0; i < SIZE * SIZE; i++) {
+      const b = buttons[i]; const r = Math.floor(i / SIZE), c = i % SIZE;
+      let cls = 'cell';
+      b.innerHTML = '';
+      if (revealed[i]) {
+        cls += ' revealed';
+        if (mine[i]) { cls += ' mine'; b.innerHTML = '<svg class="mine-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7.5" fill="#181c30"/><g stroke="#181c30" stroke-width="2.6" stroke-linecap="round"><path d="M16 4v5M16 23v5M4 16h5M23 16h5M7.5 7.5l3.5 3.5M21 21l3.5 3.5M24.5 7.5L21 11M11 21l-3.5 3.5"/></g><circle cx="13.5" cy="13.5" r="2" fill="#f4f6ff" opacity=".7"/></svg>'; }
+        else if (adj[i] > 0) b.innerHTML = `<span class="n${adj[i]}">${adj[i]}</span>`;
+      } else if (flagged[i]) { cls += ' hidden flagged'; b.innerHTML = FLAG_SVG; }
+      else cls += ' hidden';
+      b.className = cls;
+      b.setAttribute('aria-label', label(i));
+    }
+  }
+
+  resetEl.addEventListener('click', () => resetState());
+  makeBoard(); resetState();
+})();
+</script>
+</body>
+</html>

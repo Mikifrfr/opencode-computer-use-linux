@@ -1,0 +1,81 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build native helper (Release, win-x64)
+        run: dotnet publish helper/DesktopHelper.csproj -c Release -r win-x64 --self-contained false -p:DebugType=None -p:DebugSymbols=false -o bin
+
+      - name: Build WPF test fixture
+        run: dotnet build test/CuaFixtureApp/CuaFixtureApp.csproj -c Release
+
+      - name: Install package dependencies
+        run: npm install --no-audit --no-fund --ignore-scripts
+
+      - name: Test installer
+        run: node test/installer.test.mjs
+
+      - name: Check npm package contents
+        run: npm pack --dry-run
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Linux helper and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            python3-gi gir1.2-atspi-2.0 gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 \
+            python3-cairo gir1.2-pango-1.0 xvfb dbus-x11 at-spi2-core \
+            libwayland-dev libxkbcommon-dev gcc pkg-config wl-clipboard
+
+      - name: Build Wayland sidecar
+        run: bash scripts/build-helper-linux.sh
+
+      - name: Install package dependencies
+        run: npm install --no-audit --no-fund --ignore-scripts
+
+      - name: Test installer
+        run: node test/installer.test.mjs
+
+      - name: Compile-check Python tests, fixture, and Linux helper
+        run: |
+          python3 -m py_compile test/benchmark.py test/cua_client.py test/linux_fixture/cua_fixture.py test/linux_helper_test.py
+          if [ -f helper/linux/desktop-helper ]; then python3 -m py_compile helper/linux/desktop-helper; fi
+          find helper/linux/cua -name '*.py' -print0 | xargs -0 -r python3 -m py_compile
+
+      - name: Run Linux helper unit tests
+        run: python3 test/linux_helper_test.py
+
+      - name: Smoke-test helper CLI under Xvfb and a private D-Bus/AT-SPI session
+        timeout-minutes: 3
+        run: |
+          xvfb-run -a dbus-run-session -- bash -c '
+            set -e
+            export NO_AT_BRIDGE=0
+            helper/linux/desktop-helper version
+            helper/linux/desktop-helper install-policy
+            helper/linux/desktop-helper ensure
+            helper/linux/desktop-helper status
+            helper/linux/desktop-helper estop
+            helper/linux/desktop-helper resume
+          '

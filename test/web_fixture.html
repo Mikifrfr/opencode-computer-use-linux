@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CUA Web Fixture</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 28px; background: #f7f8fb; color: #17202a; }
+  h1 { font-size: 30px; margin: 0 0 14px; }
+  .row { margin: 12px 0; }
+  input { font-size: 18px; padding: 8px 10px; width: 340px; border: 1px solid #8a94a6; border-radius: 6px; }
+  button { font-size: 17px; padding: 8px 14px; margin-right: 8px; border-radius: 6px; border: 1px solid #4763b6; background: #2f5bd3; color: white; cursor: pointer; }
+  button.secondary { background: #57657a; border-color: #485468; }
+  #out { font-size: 22px; font-weight: 600; color: #0b6b3a; margin: 16px 0; min-height: 30px; }
+  #panel { display: none; padding: 14px; background: #fff2c6; border: 1px solid #d9b23c; font-size: 18px; border-radius: 8px; }
+  canvas { border: 2px solid #444; margin-top: 16px; background: #ffffff; }
+</style>
+</head>
+<body>
+  <h1>Web Fixture Heading</h1>
+  <div class="row">
+    <label for="q">Search query</label><br>
+    <input id="q" type="text" placeholder="Enter search" aria-label="Search query">
+    <button id="run" onclick="runQuery()">Run query</button>
+    <button id="toggle" class="secondary" onclick="togglePanel()">Toggle panel</button>
+  </div>
+  <div id="out" role="status" aria-live="polite">No result yet</div>
+  <div id="panel">Hidden panel is now visible: token=alpha-bravo-7741</div>
+  <canvas id="c" width="460" height="120" aria-label="Canvas drawing"></canvas>
+  <div style="height: 1800px"></div>
+  <h2 id="bottom">Bottom Marker 31415</h2>
+  <script>
+    function runQuery() {
+      var v = document.getElementById('q').value.trim();
+      document.getElementById('out').textContent = 'Result: ' + (v || 'empty');
+    }
+    function togglePanel() {
+      var p = document.getElementById('panel');
+      p.style.display = p.style.display === 'block' ? 'none' : 'block';
+    }
+    var ctx = document.getElementById('c').getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 460, 120);
+    ctx.fillStyle = '#102030'; ctx.font = 'bold 30px Segoe UI, Arial';
+    ctx.fillText('Canvas Only Text 9876', 18, 72);
+    ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(410, 36, 22, 0, Math.PI * 2); ctx.stroke();
+    document.getElementById('c').addEventListener('click', function (e) {
+      document.getElementById('out').textContent = 'Canvas clicked at ' + Math.round(e.offsetX) + ',' + Math.round(e.offsetY);
+    });
+  </script>
+</body>
+</html>

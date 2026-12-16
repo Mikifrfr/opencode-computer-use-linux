@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "defaultEffect": "ask",
+  "apps": {
+    "1password": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "ai.opencode.desktop": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Recursive self-interaction is blocked"
+    },
+    "alacritty": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "bash": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "bitwarden": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "chromium": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "chromium-browser": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "com.bitwarden.desktop": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "com.system76.cosmicedit": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "com.system76.cosmicfiles": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "com.system76.cosmicsettings": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "com.system76.cosmicterm": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "cosmic-edit": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "cosmic-files": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "cosmic-settings": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "cosmic-term": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "csh": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "cua-fixture": {
+      "effect": "allow",
+      "observe": true,
+      "input": true,
+      "reason": "Local deterministic computer-use test fixture"
+    },
+    "cua-fixture-app": {
+      "effect": "allow",
+      "observe": true,
+      "input": true,
+      "reason": "Local deterministic computer-use test fixture"
+    },
+    "dash": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "dashlane": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "dolphin": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "enpass": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "firefox": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "firefox-esr": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "fish": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "foot": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "footclient": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "gedit": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "ghostty": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "gnome-control-center": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "gnome-keyring": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "gnome-terminal": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "gnome-terminal-server": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "gnome-text-editor": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "google-chrome": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "google-chrome-stable": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "gparted": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "System configuration or credential prompt"
+    },
+    "guake": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "kate": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "keepass": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "keepassx": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "keepassxc": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "keeper": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "kgx": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "kitty": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "konsole": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "ksh": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "kwalletd5": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "kwalletd6": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "kwalletmanager": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "lastpass": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "lxpolkit": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "System configuration or credential prompt"
+    },
+    "mate-polkit": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "System configuration or credential prompt"
+    },
+    "microsoft-edge": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "microsoft-edge-stable": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "mksh": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "mousepad": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "nautilus": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "nemo": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "nordpass": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "opencode": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Recursive self-interaction is blocked"
+    },
+    "opencode-desktop": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Recursive self-interaction is blocked"
+    },
+    "org.gnome.nautilus": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "org.gnome.seahorse.application": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "org.gnome.texteditor": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "org.kde.dolphin": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "org.kde.kate": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "org.kde.kwalletmanager": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "org.keepassxc.keepassxc": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "pcmanfm": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "pluma": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "polkit-gnome-authentication-agent-1": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "System configuration or credential prompt"
+    },
+    "polkit-kde-authentication-agent-1": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "System configuration or credential prompt"
+    },
+    "protonpass": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "roboform": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "rxvt": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "sakura": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "screen": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "seahorse": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Password manager"
+    },
+    "sh": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "st": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "systemsettings": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "tcsh": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "terminator": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "thunar": {
+      "effect": "ask",
+      "observe": true,
+      "input": true,
+      "reason": "File manager and shell surfaces can launch other programs"
+    },
+    "tilix": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "tmux": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    },
+    "urxvt": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "uxterm": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "wezterm": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "xed": {
+      "effect": "allow",
+      "observe": true,
+      "input": true
+    },
+    "xfce-polkit": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "System configuration or credential prompt"
+    },
+    "xterm": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "yakuake": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Terminal can bypass application-scoped permissions"
+    },
+    "zsh": {
+      "effect": "deny",
+      "observe": true,
+      "input": true,
+      "reason": "Shell can bypass application-scoped permissions"
+    }
+  },
+  "protect": {
+    "redactSecretsInOutput": true,
+    "blockPasswordFields": true,
+    "blockSecretTyping": true,
+    "redactTypedTextInLogs": true,
+    "redactScreenshotRegions": true,
+    "redactEmails": false,
+    "useClipboardForLongText": true
+  },
+  "emergencyHotkey": "Ctrl+Alt+Shift+F12",
+  "userTakeoverMs": 650,
+  "settleMs": 140,
+  "overlayLingerMs": 1800,
+  "pointerMoveMs": 200,
+  "port": 47839,
+  "maxImageWidth": 1280,
+  "maxImageHeight": 1000,
+  "maxElements": 160,
+  "extraDeniedApps": []
+}

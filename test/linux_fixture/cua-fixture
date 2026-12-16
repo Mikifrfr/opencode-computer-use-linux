@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Launcher for the Linux GTK fixture app. Sets argv[0] to "cua-fixture" so the
+# Linux helper sees the app identity "cua-fixture" in /proc/<pid>/cmdline.
+set -euo pipefail
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec -a cua-fixture python3 "$dir/cua_fixture.py" "$@"
