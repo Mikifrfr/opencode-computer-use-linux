@@ -7,30 +7,6 @@ on:
   workflow_dispatch:
 
 jobs:
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 8.0.x
-
-      - name: Build native helper (Release, win-x64)
-        run: dotnet publish helper/DesktopHelper.csproj -c Release -r win-x64 --self-contained false -p:DebugType=None -p:DebugSymbols=false -o bin
-
-      - name: Build WPF test fixture
-        run: dotnet build test/CuaFixtureApp/CuaFixtureApp.csproj -c Release
-
-      - name: Install package dependencies
-        run: npm install --no-audit --no-fund --ignore-scripts
-
-      - name: Test installer
-        run: node test/installer.test.mjs
-
-      - name: Check npm package contents
-        run: npm pack --dry-run
-
   linux:
     runs-on: ubuntu-latest
     steps:

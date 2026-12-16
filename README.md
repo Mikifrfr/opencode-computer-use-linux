@@ -427,7 +427,7 @@ examples/three-apps.js       Windows-only multi-app automation example (Notepad,
 examples/fixture-test.js     Cross-platform feature test against "CUA Fixture App"
 examples/minesweeper.html    Accessible local Minesweeper page for UI automation testing
 policy.example.json          Generated Linux default policy (matches the helper's built-in defaults)
-.github/workflows/build.yml  CI: Windows helper+fixture+installer tests; Linux sidecar build, installer tests, py_compile, CLI smoke test
+.github/workflows/build.yml  CI (Linux only): sidecar build, installer tests, py_compile, helper unit tests, CLI smoke test
 LICENSE                      Apache License 2.0
 ```
 
